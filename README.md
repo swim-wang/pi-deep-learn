@@ -45,7 +45,9 @@ Stage 5: 边界与终端     codemode + mcp + env + tui (差分渲染)
 Stage 6: 持久应用路径   chord + durable + apps/p2 & apps/p4
 ```
 
-- 全局地图辅助图：[Pi Monorepo 总体架构](diagrams/pi-architecture.html)
+- **全局地图辅助图**：[在线交互版（GitHub Pages）](https://swim-wang.github.io/pi-deep-learn/diagrams/pi-architecture.html)
+
+![Pi Monorepo 总体架构](diagrams/svg/pi-architecture.svg)
 
 ---
 
@@ -64,7 +66,9 @@ Stage 6: 持久应用路径   chord + durable + apps/p2 & apps/p4
 - **带着问题读代码**：
   - `lazyStream` 在 `setup()` 抛错或 `AbortSignal` 触发时，调用方通过 `for await` 和 `await stream.result()` 分别会看到什么？
   - 为什么 `NON_OVERFLOW_PATTERNS` 必须先于 `OVERFLOW_PATTERNS` 过滤？
-- **辅助配图**：[pi-ai 统一模型层与流式适配](diagrams/pi-ai-layer-dataflow.html)
+- **辅助配图**：[pi-ai 统一模型层与流式适配（在线交互版）](https://swim-wang.github.io/pi-deep-learn/diagrams/pi-ai-layer-dataflow.html)
+
+![pi-ai 统一模型层与流式适配](diagrams/svg/pi-ai-layer-dataflow.svg)
 
 ### 1.2 `pi-agent-core`：双层循环与工具执行管线
 - **必读源码与关键符号**（按阅读顺序）：
@@ -79,7 +83,9 @@ Stage 6: 持久应用路径   chord + durable + apps/p2 & apps/p4
 - **带着问题读代码**：
   - `prepareNextTurn` 执行期间（例如触发了耗时压缩）如果用户又输入了 Steering 消息，`runLoop` 如何既不漏掉它又不让 one-at-a-time 模式在同回合塞进两条消息？
   - 为什么 `runToolCall` 被单独导出，且保证永远不因为工具执行失败而 reject？
-- **辅助配图**：[Pi Agent 核心执行流程](diagrams/pi-agent-workflow.html)
+- **辅助配图**：[Pi Agent 核心执行流程（在线交互版）](https://swim-wang.github.io/pi-deep-learn/diagrams/pi-agent-workflow.html)
+
+![Pi Agent 核心执行流程](diagrams/svg/pi-agent-workflow.svg)
 
 ---
 
@@ -101,7 +107,9 @@ Stage 6: 持久应用路径   chord + durable + apps/p2 & apps/p4
 - **带着问题读代码**：
   - 为什么不能在 `createSessionManager` 之前创建 `SettingsManager`、`ModelRuntime` 和 `ResourceLoader`？
   - 交互模式下 `/reload`、`/resume` 重新运行 `createRuntime` 时，为何所有错误都收集为 `diagnostics` 返回而不是直接 `console.error`？
-- **辅助配图**：[Pi CLI 启动与装配全流程](diagrams/pi-cli-assembly.html)
+- **辅助配图**：[Pi CLI 启动与装配全流程（在线交互版）](https://swim-wang.github.io/pi-deep-learn/diagrams/pi-cli-assembly.html)
+
+![Pi CLI 启动与装配全流程](diagrams/svg/pi-cli-assembly.svg)
 
 ---
 
@@ -119,7 +127,9 @@ Stage 6: 持久应用路径   chord + durable + apps/p2 & apps/p4
   - 为什么 `prompt()` 里在 `await _preparePrompt` 和 `await _validateModelAndAuth` 之后要再次检查 `this.isStreaming`？`_promptPreflightCount` 保护了什么竞态？
   - `_omitRecoveryAttempt` 如何把失败的 `assistant` 消息和它已经落盘的 `toolResult` 成对剔除？如果漏剔除一个 `toolResult` 会发生什么？
   - `_checkCompaction` 的三种触发分支（溢出重试 / 溢出不重试 / 阈值不重试）各自如何判断，又如何防止刚压缩完就被旧消息的 `usage` 再次误触发？
-- **辅助配图**：[Pi Coding Agent（AgentSession）详细执行流程](diagrams/coding-agent-detail.html)
+- **辅助配图**：[Pi Coding Agent（AgentSession）详细执行流程（在线交互版）](https://swim-wang.github.io/pi-deep-learn/diagrams/coding-agent-detail.html)
+
+![Pi Coding Agent（AgentSession）详细执行流程](diagrams/svg/coding-agent-detail.svg)
 
 ---
 
@@ -137,7 +147,9 @@ Stage 6: 持久应用路径   chord + durable + apps/p2 & apps/p4
 - **带着问题读代码**：
   - 为什么 `buildContextEntries` 在保留区（`firstKeptEntryId` 到 `compactionIdx` 之间）要过滤掉旧的 `system` 消息？
   - 如果对同一条历史消息追加了多次 `context_edit`，`buildSessionProjection` 如何确定最终生效的是哪一次？
-- **辅助配图**：[Pi 会话树、上下文投影与压缩数据流](diagrams/session-projection-dataflow.html)
+- **辅助配图**：[Pi 会话树、上下文投影与压缩数据流（在线交互版）](https://swim-wang.github.io/pi-deep-learn/diagrams/session-projection-dataflow.html)
+
+![Pi 会话树、上下文投影与压缩数据流](diagrams/svg/session-projection-dataflow.svg)
 
 ### 4.2 扩展运行时、钩子与并发文件锁
 - **必读源码与关键符号**：
@@ -150,7 +162,9 @@ Stage 6: 持久应用路径   chord + durable + apps/p2 & apps/p4
 - **带着问题读代码**：
   - 当多个扩展都监听了 `tool_call` 或 `tool_result` 时，`ExtensionRunner` 如何合并返回值以及处理某个扩展抛出的异常？
   - `withFileMutationQueue` 里为什么需要一个全局的 `registrationQueue` 来串行化“查 `realpath` 并入队”这一步？
-- **辅助配图**：[Pi Coding Agent 扩展钩子与工具执行链路](diagrams/extension-tool-hooks.html)
+- **辅助配图**：[Pi Coding Agent 扩展钩子与工具执行链路（在线交互版）](https://swim-wang.github.io/pi-deep-learn/diagrams/extension-tool-hooks.html)
+
+![Pi Coding Agent 扩展钩子与工具执行链路](diagrams/svg/extension-tool-hooks.svg)
 
 ---
 
@@ -163,14 +177,18 @@ Stage 6: 持久应用路径   chord + durable + apps/p2 & apps/p4
   1. `packages/codemode/src/runtime/host.ts` & `worker.ts` & `execution.ts` — `CodemodeSandbox`、`workerLauncher`：`SharedArrayBuffer` 中断位 + `worker.terminate()` 的双重终止机制，以及宿主工具桥接协议。
   2. `packages/mcp/src/client.ts` & `transports/stdio.ts` & `transports/streamable-http.ts` — `McpClient`：有状态 `initialize` 与无状态 `server/discover` 回退、`MAX_INPUT_ROUNDS` 限制与多传输封装。
   3. `packages/env/src/ssh.ts` & `remote-env.ts` — `SshTarget`、`HostKeyUnknownError`、`HostKeyChangedError`、`RemoteExecutionEnv`：SSH 参数防注入校验、主机指纹强校验、分块并发 `pread`/写文件实现。
-- **辅助配图**：[Pi 沙箱与外部执行边界架构](diagrams/sandbox-external-boundaries.html)
+- **辅助配图**：[Pi 沙箱与外部执行边界架构（在线交互版）](https://swim-wang.github.io/pi-deep-learn/diagrams/sandbox-external-boundaries.html)
+
+![Pi 沙箱与外部执行边界架构](diagrams/svg/sandbox-external-boundaries.svg)
 
 ### 5.2 `pi-tui` 差分渲染引擎
 - **必读源码与关键符号**：
   1. `packages/tui/src/tui.ts` — `Component` 接口、`dispatchMouseEvent`、`retargetMouseEvent`（容器转发鼠标事件时为何保留父容器的 `focusTarget`）。
   2. `packages/tui/src/tui-main-screen.ts` — `BoundedTerminalWriter`（1 MiB 分块与 UTF-16 代理对边界保护）、`prepareFrame`、`firstChanged..lastChanged` 行级差分、Kitty 跨行图像区间扩展与 `prevViewportTop` 回退条件。
   3. `packages/tui/src/tui-alt-screen.ts` — 全屏模式下的 `ScrollView`、搜索索引、鼠标选区与离屏 Kitty 图像缓存配额。
-- **辅助配图**：[pi-tui 差分渲染与交互事件数据流](diagrams/pi-tui-diff-dataflow.html)
+- **辅助配图**：[pi-tui 差分渲染与交互事件数据流（在线交互版）](https://swim-wang.github.io/pi-deep-learn/diagrams/pi-tui-diff-dataflow.html)
+
+![pi-tui 差分渲染与交互事件数据流](diagrams/svg/pi-tui-diff-dataflow.svg)
 
 ---
 
@@ -186,21 +204,25 @@ Stage 6: 持久应用路径   chord + durable + apps/p2 & apps/p4
 - **带着问题读代码**：
   - 对比 `coding-agent` 的 `AgentSession` 与 `durable` 的 `Harness`：两者分别把“正在运行的状态”放在哪里？进程突然被 `kill -9` 后各自会发生什么？
   - `Chord` 的 `SessionAccess` 与 `p4` 的 `server.sock` 各自守卫的是哪一层信任边界？
-- **辅助配图**：[Chord 与 pi-durable 持久运行时架构](diagrams/chord-durable-architecture.html)
+- **辅助配图**：[Chord 与 pi-durable 持久运行时架构（在线交互版）](https://swim-wang.github.io/pi-deep-learn/diagrams/chord-durable-architecture.html)
+
+![Chord 与 pi-durable 持久运行时架构](diagrams/svg/chord-durable-architecture.svg)
 
 ---
 
 ## 全部辅助图示索引（用于快速回顾与对外讲解）
 
-| 主题 | 图示文件 | 对应阶段 |
-|---|---|---|
-| Pi Monorepo 总体架构 | [pi-architecture.html](diagrams/pi-architecture.html) | 全局地图 |
-| `pi-ai` 统一模型层与流式适配 | [pi-ai-layer-dataflow.html](diagrams/pi-ai-layer-dataflow.html) | Stage 1.1 |
-| `pi-agent-core` 核心执行流程 | [pi-agent-workflow.html](diagrams/pi-agent-workflow.html) | Stage 1.2 |
-| Pi CLI 启动与装配全流程 | [pi-cli-assembly.html](diagrams/pi-cli-assembly.html) | Stage 2 |
-| `AgentSession` 详细执行流程 | [coding-agent-detail.html](diagrams/coding-agent-detail.html) | Stage 3 |
-| 会话树、上下文投影与压缩数据流 | [session-projection-dataflow.html](diagrams/session-projection-dataflow.html) | Stage 4.1 |
-| 扩展钩子与工具执行链路 | [extension-tool-hooks.html](diagrams/extension-tool-hooks.html) | Stage 4.2 |
-| 沙箱与外部执行边界架构 | [sandbox-external-boundaries.html](diagrams/sandbox-external-boundaries.html) | Stage 5.1 |
-| `pi-tui` 差分渲染与交互事件流 | [pi-tui-diff-dataflow.html](diagrams/pi-tui-diff-dataflow.html) | Stage 5.2 |
-| Chord 与 `pi-durable` 持久运行时 | [chord-durable-architecture.html](diagrams/chord-durable-architecture.html) | Stage 6 |
+> 静态 SVG 可直接在 GitHub 与本地 Markdown 预览查看；点击“交互版”可通过 GitHub Pages 打开支持缩放、焦点高亮与卡片详情的完整交互视图。
+
+| 主题 | 静态 SVG | 在线交互版（GitHub Pages） | 对应阶段 |
+|---|---|---|---|
+| Pi Monorepo 总体架构 | [pi-architecture.svg](diagrams/svg/pi-architecture.svg) | [打开交互图](https://swim-wang.github.io/pi-deep-learn/diagrams/pi-architecture.html) | 全局地图 |
+| `pi-ai` 统一模型层与流式适配 | [pi-ai-layer-dataflow.svg](diagrams/svg/pi-ai-layer-dataflow.svg) | [打开交互图](https://swim-wang.github.io/pi-deep-learn/diagrams/pi-ai-layer-dataflow.html) | Stage 1.1 |
+| `pi-agent-core` 核心执行流程 | [pi-agent-workflow.svg](diagrams/svg/pi-agent-workflow.svg) | [打开交互图](https://swim-wang.github.io/pi-deep-learn/diagrams/pi-agent-workflow.html) | Stage 1.2 |
+| Pi CLI 启动与装配全流程 | [pi-cli-assembly.svg](diagrams/svg/pi-cli-assembly.svg) | [打开交互图](https://swim-wang.github.io/pi-deep-learn/diagrams/pi-cli-assembly.html) | Stage 2 |
+| `AgentSession` 详细执行流程 | [coding-agent-detail.svg](diagrams/svg/coding-agent-detail.svg) | [打开交互图](https://swim-wang.github.io/pi-deep-learn/diagrams/coding-agent-detail.html) | Stage 3 |
+| 会话树、上下文投影与压缩数据流 | [session-projection-dataflow.svg](diagrams/svg/session-projection-dataflow.svg) | [打开交互图](https://swim-wang.github.io/pi-deep-learn/diagrams/session-projection-dataflow.html) | Stage 4.1 |
+| 扩展钩子与工具执行链路 | [extension-tool-hooks.svg](diagrams/svg/extension-tool-hooks.svg) | [打开交互图](https://swim-wang.github.io/pi-deep-learn/diagrams/extension-tool-hooks.html) | Stage 4.2 |
+| 沙箱与外部执行边界架构 | [sandbox-external-boundaries.svg](diagrams/svg/sandbox-external-boundaries.svg) | [打开交互图](https://swim-wang.github.io/pi-deep-learn/diagrams/sandbox-external-boundaries.html) | Stage 5.1 |
+| `pi-tui` 差分渲染与交互事件流 | [pi-tui-diff-dataflow.svg](diagrams/svg/pi-tui-diff-dataflow.svg) | [打开交互图](https://swim-wang.github.io/pi-deep-learn/diagrams/pi-tui-diff-dataflow.html) | Stage 5.2 |
+| Chord 与 `pi-durable` 持久运行时 | [chord-durable-architecture.svg](diagrams/svg/chord-durable-architecture.svg) | [打开交互图](https://swim-wang.github.io/pi-deep-learn/diagrams/chord-durable-architecture.html) | Stage 6 |
